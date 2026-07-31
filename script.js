@@ -281,11 +281,11 @@ document.addEventListener('DOMContentLoaded', () => {
             submitLabel.textContent = "Send Message";
         }, 3000);
     })
-    .catch(function (error) {
-        alert("Failed to send message.");
-        console.error(error);
-        submitLabel.textContent = "Send Message";
-    });
+.catch(function (error) {
+    console.error(error);
+    alert(JSON.stringify(error));
+    submitLabel.textContent = "Send Message";
+});
 });
 
   /* ---------------------------------------------------------
