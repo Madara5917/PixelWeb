@@ -262,51 +262,31 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------------------------------------------------------
      13. CONTACT FORM VALIDATION + FAKE SUBMISSION
   --------------------------------------------------------- */
-  const contactForm = document.getElementById('contactForm');
-  const submitLabel = document.getElementById('submitLabel');
-
-  const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    let isValid = true;
-
-    const fields = ['name', 'email', 'subject', 'message'];
-    fields.forEach(id => {
-      const input = document.getElementById(id);
-      const group = input.closest('.form-group');
-      const value = input.value.trim();
-      let fieldValid = value.length > 0;
-
-      if (id === 'email' && fieldValid) {
-        fieldValid = isValidEmail(value);
-      }
-
-      group.classList.toggle('error', !fieldValid);
-      if (!fieldValid) isValid = false;
-    });
-
-    if (!isValid) return;
 
     submitLabel.textContent = 'Sending...';
-    contactForm.querySelector('button[type="submit"]').style.pointerEvents = 'none';
 
-    setTimeout(() => {
-      submitLabel.textContent = 'Message Sent ✓';
-      contactForm.reset();
-      setTimeout(() => {
-        submitLabel.textContent = 'Send Message';
-        contactForm.querySelector('button[type="submit"]').style.pointerEvents = '';
-      }, 2200);
-    }, 900);
-  });
+    emailjs.send("service_2wcwdxk", "template_9er9tzj", {
+        from_name: document.getElementById("name").value,
+        from_email: document.getElementById("email").value,
+        subject: document.getElementById("subject").value,
+        message: document.getElementById("message").value
+    })
+    .then(function () {
+        submitLabel.textContent = "Message Sent ✓";
+        contactForm.reset();
 
-  // Clear error state as the user types
-  contactForm.querySelectorAll('input, textarea').forEach(field => {
-    field.addEventListener('input', () => {
-      field.closest('.form-group').classList.remove('error');
+        setTimeout(() => {
+            submitLabel.textContent = "Send Message";
+        }, 3000);
+    })
+    .catch(function (error) {
+        alert("Failed to send message.");
+        console.error(error);
+        submitLabel.textContent = "Send Message";
     });
-  });
+});
 
   /* ---------------------------------------------------------
      14. NEWSLETTER FORM (footer)
