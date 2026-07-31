@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     submitLabel.textContent = 'Sending...';
 
-    emailjs.send("service_2wcwdxk", "template_9er9tzj", {
+    emailjs.send("service_2wcwdxk", "template_czmdi56", {
         from_name: document.getElementById("name").value,
         from_email: document.getElementById("email").value,
         subject: document.getElementById("subject").value,
